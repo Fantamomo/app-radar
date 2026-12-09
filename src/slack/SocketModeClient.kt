@@ -1,4 +1,4 @@
-package com.fantamomo.slack.radar
+package com.fantamomo.slack.radar.slack
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
@@ -11,11 +11,15 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.websocket.Frame
 import io.ktor.websocket.readText
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.boolean
@@ -33,7 +37,7 @@ class SocketModeClient(private val appToken: String, private val router: SlackRo
     private val log = LoggerFactory.getLogger(SocketModeClient::class.java)
     private val http = HttpClient(CIO) { install(WebSockets) }
 
-    fun start(scope: CoroutineScope): Job = scope.launch {
+    suspend fun run() = withContext(CoroutineName("socket-mode-client")) {
         while (isActive) {
             try {
                 connect()

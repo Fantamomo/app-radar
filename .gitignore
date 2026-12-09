@@ -1,3 +1,5 @@
 local
 build
 .env
+dist
+.knot

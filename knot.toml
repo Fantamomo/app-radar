@@ -1,0 +1,36 @@
+name = "app-radar"
+
+[build]
+kind = "binary"
+base = "docker.io/library/eclipse-temurin:25-jre"
+command = [
+  "./kotlin package",
+  "rm -rf dist && mkdir -p dist && cp build/tasks/_app-radar_executableJarJvm/app-radar-jvm-executable.jar dist/app-radar.jar",
+]
+output = "dist"
+
+[run]
+port = 8080
+stop_timeout = "20s"
+command = ["java", "-XX:ActiveProcessorCount=2", "-XX:+UseSerialGC", "-Xms32m", "-Xmx256m", "-XX:MaxMetaspaceSize=128m", "-Xss512k", "-XX:+ExitOnOutOfMemoryError", "-Dio.netty.allocator.type=unpooled", "-jar", "/app/app-radar.jar"]
+
+[run.health]
+path = "/healthz"
+interval = "15s"
+failure_threshold = 4
+
+[run.resources]
+memory = "512Mi"
+
+# One Postgres database per environment; Knot sets DATABASE_URL and PGHOST/PGPORT/PGDATABASE/PGUSER/PGPASSWORD.
+[database]
+enabled = true
+
+[env.prod.vars]
+PUBLIC_URL = "https://app-radar.fantamomo.hackclub.app"
+
+[[env.prod.domains]]
+host = "app-radar.fantamomo.hackclub.app"
+
+[env.prod.protection]
+rate_limit = { requests_per_second = 20, burst = 60, auto_block = true }

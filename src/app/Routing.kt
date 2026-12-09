@@ -1,5 +1,9 @@
-package com.fantamomo.slack.radar
+package com.fantamomo.slack.radar.app
 
+import com.fantamomo.slack.radar.data.Config
+import com.fantamomo.slack.radar.slack.SlackKind
+import com.fantamomo.slack.radar.slack.SlackRouter
+import com.fantamomo.slack.radar.slack.string
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.parseQueryString
@@ -23,7 +27,7 @@ import kotlin.math.abs
  *   Slash commands: POST /slack/commands
  */
 fun Application.configureRouting(config: Config, router: SlackRouter) {
-    val signingSecret = config.signingSecret ?: return
+    val signingSecret = config.SLACK_SIGNING_SECRET ?: return
 
     routing {
         route("/slack") {
