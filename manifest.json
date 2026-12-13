@@ -1,26 +1,42 @@
 {
   "display_information": {
-    "name": "app-radar",
+    "name": "App-Radar",
     "description": "Radar for slack apps",
     "background_color": "#2C2D30"
   },
   "features": {
     "app_home": {
       "home_tab_enabled": true,
-      "messages_tab_enabled": false,
-      "messages_tab_read_only_enabled": true
+      "messages_tab_enabled": true,
+      "messages_tab_read_only_enabled": false
     },
     "bot_user": {
-      "display_name": "app-radar",
+      "display_name": "App Radar",
       "always_online": true
-    }
+    },
+    "slash_commands": [
+      {
+        "command": "/radar",
+        "description": "Look up everything app-radar knows about a Slack app",
+        "usage_hint": "[app ID | bot ID | @bot | marketplace link | name]",
+        "should_escape": false
+      }
+    ]
   },
   "oauth_config": {
     "scopes": {
+      "user": [
+        "search:read.public",
+        "search:read.users",
+        "search:read"
+      ],
       "bot": [
+        "app_mentions:read",
         "channels:history",
         "chat:write",
-        "commands"
+        "commands",
+        "im:history",
+        "users:read"
       ]
     },
     "pkce_enabled": false
@@ -29,7 +45,9 @@
     "event_subscriptions": {
       "bot_events": [
         "app_home_opened",
-        "message.channels"
+        "app_mention",
+        "message.channels",
+        "message.im"
       ]
     },
     "interactivity": {

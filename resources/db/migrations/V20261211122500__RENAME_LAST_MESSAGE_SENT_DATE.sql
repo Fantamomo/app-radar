@@ -1,0 +1,1 @@
+ALTER TABLE app_analytics RENAME COLUMN last_message_send_date TO last_message_sent_date;

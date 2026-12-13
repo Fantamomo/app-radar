@@ -25,6 +25,20 @@ class Config private constructor(private val dotenv: Map<String, String>) {
     /** Signing secret. If set, the HTTP endpoints under /slack are enabled. */
     val SLACK_SIGNING_SECRET: String? get() = get("SLACK_SIGNING_SECRET")
 
+    val SLACK_CLIENT_COOKIE: String? get() = get("SLACK_CLIENT_COOKIE")
+
+    val SLACK_CLIENT_WORKSPACE_TOKEN: String? get() = get("SLACK_CLIENT_WORKSPACE_TOKEN")
+
+    val SLACK_CLIENT_ENTERPRISE_TOKEN: String? get() = get("SLACK_CLIENT_ENTERPRISE_TOKEN")
+
+    val SLACK_TEAM_ID: String? get() = get("SLACK_TEAM_ID")
+
+    /** Channel id: every top-level message there is a lookup, answered in its thread. */
+    val SLACK_MAIN_CHANNEL: String? get() = get("SLACK_MAIN_CHANNEL")
+
+    /** The slash command, as configured in the Slack app (manifest.json). */
+    val SLACK_COMMAND: String get() = get("SLACK_COMMAND") ?: "/app-radar"
+
     /** HTTP port. Knot sets PORT from `run.port`. */
     val PORT: Int get() = get("PORT")?.toIntOrNull() ?: 8080
 

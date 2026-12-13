@@ -1,10 +1,19 @@
 product: jvm/app
 
+mavenPlugins:
+  exposed-maven-plugin.generate-migrations:
+    enabled: true
+    configuration:
+      testContainersImageName: postgres:latest
+      tablesPackage: com.fantamomo.slack.radar.db
+      fileDirectory: resources/db/migrations
+
 settings:
   ktor:
     enabled: true
     version: 3.6.2
   kotlin:
+    version: 2.5.0
     serialization:
       enabled: true
       version: 1.13.0
@@ -29,6 +38,7 @@ dependencies:
 
   # Logging
   - ch.qos.logback:logback-classic:1.6.8
+  - io.ktor:ktor-client-okhttp-jvm:3.6.2
 
 test-dependencies:
   - $ktor.server.testHost

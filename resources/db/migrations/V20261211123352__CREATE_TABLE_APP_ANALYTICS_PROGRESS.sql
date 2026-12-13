@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS app_analytics_progress ("day" DATE PRIMARY KEY, next_cursor TEXT NULL, finished BOOLEAN NOT NULL, updated_at TIMESTAMP NOT NULL);

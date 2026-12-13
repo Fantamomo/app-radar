@@ -1,6 +1,8 @@
 package com.fantamomo.slack.radar.manager
 
 import com.fantamomo.slack.radar.App
+import com.fantamomo.slack.radar.db.AppAnalyticsProgressTable
+import com.fantamomo.slack.radar.db.AppAnalyticsTable
 import com.fantamomo.slack.radar.db.MigrationTable
 import com.fantamomo.slack.radar.utils.invokeSuspendMethode
 import kotlinx.coroutines.flow.map
@@ -86,9 +88,10 @@ object DatabaseManager {
         if (firstRun) {
             logger.info("First run, just initializing database, ignoring migrations")
             transaction {
-//                SchemaUtils.create(
-//
-//                )
+                SchemaUtils.create(
+                    AppAnalyticsTable,
+                    AppAnalyticsProgressTable,
+                )
                 MigrationTable.batchInsert(migrationFiles) {
                     this[MigrationTable.migration] = it
                     this[MigrationTable.appliedAt] = Clock.System.now()
@@ -134,7 +137,7 @@ object DatabaseManager {
 
         val softwareMigrationsClass = SoftwareMigrations::class.java
 
-        for ((fileName, sql) in migrations.entries.sortedBy { it.key }) {
+        for ([fileName, sql] in migrations.entries.sortedBy { it.key }) {
             logger.info("Applying migration {}", fileName)
 
             try {
