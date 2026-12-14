@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS app_metric (app VARCHAR(20), "name" VARCHAR(40), "day" DATE, "value" BIGINT NOT NULL, recorded_at TIMESTAMP NOT NULL, CONSTRAINT pk_app_metric PRIMARY KEY (app, "name", "day"));

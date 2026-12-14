@@ -1,0 +1,1 @@
+ALTER TABLE app RENAME TO app_source_cache;

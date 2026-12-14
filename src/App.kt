@@ -4,6 +4,7 @@ import com.fantamomo.slack.radar.app.module
 import com.fantamomo.slack.radar.data.Config
 import com.fantamomo.slack.radar.data.SharedData
 import com.fantamomo.slack.radar.manager.AnalyticsManager
+import com.fantamomo.slack.radar.manager.AppDirectoryManager
 import com.fantamomo.slack.radar.manager.DatabaseManager
 import com.fantamomo.slack.radar.manager.SlackManager
 import com.fantamomo.slack.radar.slack.SlackRouter
@@ -65,6 +66,7 @@ object App {
         }
 
         launch { AnalyticsManager.run() }
+        launch { AppDirectoryManager.run() }
     }
 
     private suspend fun startServer() = withContext(CoroutineName("server")) {

@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS app (app VARCHAR(20), source_name VARCHAR(60), fetched_at TIMESTAMP NOT NULL, "data" JSON NOT NULL, facts JSON NOT NULL, CONSTRAINT pk_app PRIMARY KEY (app, source_name));

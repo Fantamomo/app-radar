@@ -19,6 +19,8 @@ class Config private constructor(private val dotenv: Map<String, String>) {
     /** Bot token (xoxb-...) for calling the Web API. */
     val SLACK_BOT_TOKEN: String get() = require("SLACK_BOT_TOKEN")
 
+    val SLACK_USER_TOKEN: String? get() = get("SLACK_USER_TOKEN")
+
     /** App-level token (xapp-...). If set, Socket Mode is used. */
     val SLACK_APP_TOKEN: String? get() = get("SLACK_APP_TOKEN")
 

@@ -5,15 +5,17 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
-fun blocks(build: BlocksBuilder.() -> Unit): JsonArray = BlocksBuilder().apply(build).build()
+fun blocks(maxBlocks: Int = BlockKitLimits.MAX_BLOCKS, build: BlocksBuilder.() -> Unit): JsonArray =
+    BlocksBuilder(maxBlocks).apply(build).build()
 
 fun message(text: String, build: BlocksBuilder.() -> Unit): SlackMessage =
-    SlackMessage(text.truncate(BlockKitLimits.NOTIFICATION_TEXT), blocks(build))
+    SlackMessage(text.truncate(BlockKitLimits.NOTIFICATION_TEXT), blocks(build = build))
 
 /** Escapes `&`, `<` and `>` so user text can be put into mrkdwn without becoming a link or mention. */
 fun String.escapeMrkdwn(): String = replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
-fun String.truncate(max: Int): String = if (length <= max) this else take(max - 1) + "…"
+/** Cuts the text to [max] characters, ending with "..." if something was cut. */
+fun String.truncate(max: Int): String = if (length <= max) this else take((max - 3).coerceAtLeast(0)) + "..."
 
 /** `<!date^...>`: shown in the reader's own time zone. */
 fun slackDate(epochSeconds: Long, format: String = "{date_short_pretty} at {time}", fallback: String = "a moment ago") =

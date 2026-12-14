@@ -1,10 +1,12 @@
 package com.fantamomo.slack.radar.manager
 
 import com.fantamomo.slack.radar.App
-import com.fantamomo.slack.radar.db.AppAnalyticsProgressTable
-import com.fantamomo.slack.radar.db.AppAnalyticsTable
-import com.fantamomo.slack.radar.db.MigrationTable
+import com.fantamomo.slack.radar.db.*
 import com.fantamomo.slack.radar.utils.invokeSuspendMethode
+import io.r2dbc.pool.ConnectionPool
+import io.r2dbc.pool.ConnectionPoolConfiguration
+import io.r2dbc.spi.ConnectionFactories
+import io.r2dbc.spi.ConnectionFactoryOptions
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.sync.Semaphore
@@ -19,7 +21,9 @@ import java.net.URLDecoder
 import java.util.jar.JarFile
 import kotlin.coroutines.Continuation
 import kotlin.time.Clock
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.measureTime
+import kotlin.time.toJavaDuration
 
 // manges the Database and executes migrations
 object DatabaseManager {
@@ -46,11 +50,25 @@ object DatabaseManager {
         if (db != null) return
 
         // r2dbc-postgresql registers itself through ServiceLoader; there is no JDBC driver class to load.
-        db =R2dbcDatabase.connect(
-            url = App.config.POSTGRES_URL,
-            driver = "postgresql",
-            user = App.config.POSTGRES_USER,
-            password = App.config.POSTGRES_PASSWORD,
+        val options = ConnectionFactoryOptions.parse(App.config.POSTGRES_URL).mutate()
+            .option(ConnectionFactoryOptions.USER, App.config.POSTGRES_USER)
+            .option(ConnectionFactoryOptions.PASSWORD, App.config.POSTGRES_PASSWORD)
+            .build()
+        // Without a pool every transaction opens a new connection, and r2dbc-postgresql leaves a Netty DNS resolver
+        // (with an open UDP channel) behind for each one: thousands of transactions ran the heap out.
+        val pool = ConnectionPool(
+            ConnectionPoolConfiguration.builder(ConnectionFactories.get(options))
+                .initialSize(1)
+                // as many as transactions may run at once, see the semaphore
+                .maxSize(16)
+                .maxIdleTime(10.minutes.toJavaDuration())
+                .build()
+        )
+        db = R2dbcDatabase.connect(
+            connectionFactory = pool,
+            databaseConfig = R2dbcDatabaseConfig.Builder().apply {
+                connectionFactoryOptions = options
+            },
         )
     }
 
@@ -91,6 +109,10 @@ object DatabaseManager {
                 SchemaUtils.create(
                     AppAnalyticsTable,
                     AppAnalyticsProgressTable,
+                    AppTable,
+                    AppSourceCacheTable,
+                    AppMetricTable,
+                    AppChangeTable,
                 )
                 MigrationTable.batchInsert(migrationFiles) {
                     this[MigrationTable.migration] = it

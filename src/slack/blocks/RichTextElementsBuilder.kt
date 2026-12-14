@@ -45,6 +45,23 @@ class RichTextElementsBuilder {
         }
     }
 
+    /** A colored pill. Slack only renders it inside a `rich_text` block. */
+    fun tag(text: String, color: TagColor = TagColor.GRAY, bold: Boolean = false) {
+        elements += buildJsonObject {
+            put("type", "tag")
+            put("text", text)
+            put("color", color.value)
+            if (bold) putJsonObject("style") { put("bold", true) }
+        }
+    }
+
+    fun channel(channelId: String) {
+        elements += buildJsonObject {
+            put("type", "channel")
+            put("channel_id", channelId)
+        }
+    }
+
     fun emoji(name: String) {
         elements += buildJsonObject {
             put("type", "emoji")

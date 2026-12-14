@@ -4,9 +4,7 @@ import com.fantamomo.slack.radar.data.Config
 import com.fantamomo.slack.radar.slack.SlackKind
 import com.fantamomo.slack.radar.slack.SlackRouter
 import com.fantamomo.slack.radar.slack.string
-import io.ktor.http.ContentType
-import io.ktor.http.HttpStatusCode
-import io.ktor.http.parseQueryString
+import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
@@ -51,7 +49,7 @@ fun Application.configureRouting(config: Config, router: SlackRouter) {
             post("/commands") {
                 val body = call.receiveVerified(signingSecret) ?: return@post
                 val fields = parseQueryString(body).entries()
-                    .associate { (key, values) -> key to JsonPrimitive(values.firstOrNull()) }
+                    .associate { [key, values] -> key to JsonPrimitive(values.firstOrNull()) }
                 call.respondAck(router.dispatch(SlackKind.COMMAND, JsonObject(fields)))
             }
         }

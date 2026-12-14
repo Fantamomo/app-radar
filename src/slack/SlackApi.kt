@@ -2,6 +2,8 @@ package com.fantamomo.slack.radar.slack
 
 import com.fantamomo.slack.radar.App
 import com.fantamomo.slack.radar.data.SharedData
+import com.fantamomo.slack.radar.slack.blocks.BlockKitCompat
+import com.fantamomo.slack.radar.slack.blocks.BlockKitLimits
 import com.fantamomo.slack.radar.slack.blocks.SlackMessage
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
@@ -32,22 +34,61 @@ object SlackApi {
         return json
     }
 
-    suspend fun postMessage(channel: String, message: SlackMessage, threadTs: String? = null): String {
-        val response = call("chat.postMessage", buildJsonObject {
-            put("channel", channel)
-            threadTs?.let { put("thread_ts", it) }
-            putMessage(message)
-        })
-        return response.string("ts")!!
+    suspend fun read(method: String, params: Map<String, String?>): JsonObject? {
+        val response = SharedData.client.get("https://slack.com/api/$method") {
+            bearerAuth(App.config.SLACK_BOT_TOKEN)
+            params.forEach { (key, value) -> if (value != null) parameter(key, value) }
+        }
+        val json = SharedData.json.parseToJsonElement(response.bodyAsText()).jsonObject
+        if (json["ok"]?.jsonPrimitive?.booleanOrNull == true) return json
+        logger.info("Slack {} failed ({}): {}", method, params, json.string("error"))
+        return null
     }
 
-    suspend fun updateMessage(channel: String, ts: String, message: SlackMessage) {
+    suspend fun postMessage(channel: String, message: SlackMessage, threadTs: String? = null): String =
+        withCompat(message.blocks) { blocks ->
+            call("chat.postMessage", buildJsonObject {
+                put("channel", channel)
+                threadTs?.let { put("thread_ts", it) }
+                putMessage(message.copy(blocks = blocks))
+            }).string("ts")!!
+        }
+
+    suspend fun updateMessage(channel: String, ts: String, message: SlackMessage) = withCompat(message.blocks) { blocks ->
         call("chat.update", buildJsonObject {
             put("channel", channel)
             put("ts", ts)
-            putMessage(message)
+            putMessage(message.copy(blocks = blocks))
         })
+        Unit
     }
+
+    suspend fun publishHome(userId: String, blocks: JsonArray) = withCompat(blocks, BlockKitLimits.MAX_VIEW_BLOCKS) { compatible ->
+        call("views.publish", buildJsonObject {
+            put("user_id", userId)
+            putJsonObject("view") {
+                put("type", "home")
+                put("callback_id", "radar_home")
+                put("blocks", compatible)
+            }
+        })
+        Unit
+    }
+
+    private suspend fun <T> withCompat(
+        blocks: JsonArray,
+        maxBlocks: Int = BlockKitLimits.MAX_BLOCKS,
+        send: suspend (JsonArray) -> T,
+    ): T =
+        try {
+            send(blocks)
+        } catch (e: SlackApiException) {
+            if (!e.isInvalidBlocks() || !BlockKitCompat.usesNewBlocks(blocks)) throw e
+            logger.warn("Slack refused the blocks ({}), sending the classic version: {}", e.error, blocks)
+            send(BlockKitCompat.downgrade(blocks, maxBlocks))
+        }
+
+    private fun SlackApiException.isInvalidBlocks() = error?.contains("invalid_blocks") == true
 
     suspend fun respond(
         responseUrl: String,
@@ -55,17 +96,20 @@ object SlackApi {
         ephemeral: Boolean = true,
         replaceOriginal: Boolean = false,
         deleteOriginal: Boolean = false,
-    ) {
+    ) = withCompat(message.blocks) { blocks ->
         val response = SharedData.client.post(responseUrl) {
             setBody(TextContent(buildJsonObject {
                 put("response_type", if (ephemeral) "ephemeral" else "in_channel")
                 if (replaceOriginal) put("replace_original", true)
                 if (deleteOriginal) put("delete_original", true)
-                putMessage(message)
+                putMessage(message.copy(blocks = blocks))
             }.toString(), utf8Json))
         }
-        if (!response.status.isSuccess()) {
-            throw SlackApiException("response_url", "${response.status}: ${response.bodyAsText()}")
+        val body = response.bodyAsText()
+        val error = runCatching { SharedData.json.parseToJsonElement(body).jsonObject }.getOrNull()
+            ?.takeIf { it["ok"]?.jsonPrimitive?.booleanOrNull == false }?.string("error")
+        if (!response.status.isSuccess() || error != null) {
+            throw SlackApiException("response_url", error ?: "${response.status}: $body")
         }
     }
 

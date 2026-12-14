@@ -7,10 +7,12 @@ import io.ktor.http.*
 import kotlinx.serialization.json.Json
 
 object SharedData {
-    val client = HttpClient(OkHttp) {
-        engine {
-            config {
-                followRedirects(true)
+    val client by lazy {
+        HttpClient(OkHttp) {
+            engine {
+                config {
+                    followRedirects(true)
+                }
             }
         }
     }

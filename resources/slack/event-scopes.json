@@ -1,0 +1,1558 @@
+{
+ "_about": "Event type -> required OAuth scope(s), per token type. Generated 2026-12-10 by tools/event_scopes.py (apps.manifest.validate oracle, zero side effects) in the sandbox. any_of=true: any one listed scope suffices. bot/user null: not a valid event for that token type. Round 3b: extended with the docs.slack.dev sitemap (121 public event names) and guessed sibling names.",
+ "events": {
+  "agent_session_stopped": {
+   "bot": {
+    "scopes": [
+     "chat:write"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "chat:write"
+    ]
+   }
+  },
+  "agent_session_title_changed": {
+   "bot": {
+    "scopes": [
+     "chat:write"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "chat:write"
+    ]
+   }
+  },
+  "app_context_changed": {
+   "bot": {
+    "scopes": [
+     "assistant:write"
+    ],
+    "subscribable": false,
+    "validator": [
+     "app_context_changed_requires_agent_view"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "assistant:write"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "app_deleted": {
+   "bot": {
+    "scopes": [
+     "admin.apps:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "admin.apps:read"
+    ]
+   }
+  },
+  "app_home_opened": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "app_installed": {
+   "bot": {
+    "scopes": [
+     "admin.apps:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "admin.apps:read"
+    ]
+   }
+  },
+  "app_mention": {
+   "bot": {
+    "scopes": [
+     "app_mentions:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "app_mentions:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "app_requested": {
+   "bot": {
+    "scopes": [
+     "admin.apps:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "admin.apps:read"
+    ]
+   }
+  },
+  "app_uninstalled": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "app_uninstalled_team": {
+   "bot": {
+    "scopes": [
+     "admin.apps:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "admin.apps:read"
+    ]
+   }
+  },
+  "assistant_thread_context_changed": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "assistant_thread_started": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "call_rejected": {
+   "bot": {
+    "scopes": [
+     "calls:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "calls:read"
+    ]
+   }
+  },
+  "channel_archive": {
+   "bot": {
+    "scopes": [
+     "channels:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "channels:read"
+    ]
+   }
+  },
+  "channel_created": {
+   "bot": {
+    "scopes": [
+     "channels:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "channels:read"
+    ]
+   }
+  },
+  "channel_deleted": {
+   "bot": {
+    "scopes": [
+     "channels:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "channels:read"
+    ]
+   }
+  },
+  "channel_history_changed": {
+   "bot": {
+    "scopes": [
+     "channels:history",
+     "groups:history",
+     "mpim:history"
+    ],
+    "any_of": true
+   },
+   "user": {
+    "scopes": [
+     "channels:history",
+     "groups:history",
+     "mpim:history"
+    ],
+    "any_of": true
+   }
+  },
+  "channel_id_changed": {
+   "bot": {
+    "scopes": [
+     "groups:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "groups:read"
+    ]
+   }
+  },
+  "channel_left": {
+   "bot": {
+    "scopes": [
+     "channels:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "channels:read"
+    ]
+   }
+  },
+  "channel_rename": {
+   "bot": {
+    "scopes": [
+     "channels:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "channels:read"
+    ]
+   }
+  },
+  "channel_shared": {
+   "bot": {
+    "scopes": [
+     "channels:read",
+     "groups:read"
+    ],
+    "any_of": true
+   },
+   "user": {
+    "scopes": [
+     "channels:read",
+     "groups:read"
+    ],
+    "any_of": true
+   }
+  },
+  "channel_unarchive": {
+   "bot": {
+    "scopes": [
+     "channels:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "channels:read"
+    ]
+   }
+  },
+  "channel_unshared": {
+   "bot": {
+    "scopes": [
+     "channels:read",
+     "groups:read"
+    ],
+    "any_of": true
+   },
+   "user": {
+    "scopes": [
+     "channels:read",
+     "groups:read"
+    ],
+    "any_of": true
+   }
+  },
+  "dnd_updated": {
+   "bot": null,
+   "user": {
+    "scopes": [
+     "dnd:read"
+    ]
+   }
+  },
+  "dnd_updated_user": {
+   "bot": {
+    "scopes": [
+     "dnd:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "dnd:read"
+    ]
+   }
+  },
+  "email_domain_changed": {
+   "bot": {
+    "scopes": [
+     "team:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "team:read"
+    ]
+   }
+  },
+  "emoji_changed": {
+   "bot": {
+    "scopes": [
+     "emoji:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "emoji:read"
+    ]
+   }
+  },
+  "entity_comments_requested": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "entity_details_requested": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "file_change": {
+   "bot": {
+    "scopes": [
+     "files:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "files:read"
+    ]
+   }
+  },
+  "file_created": {
+   "bot": {
+    "scopes": [
+     "files:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "files:read"
+    ]
+   }
+  },
+  "file_deleted": {
+   "bot": {
+    "scopes": [
+     "files:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "files:read"
+    ]
+   }
+  },
+  "file_public": {
+   "bot": {
+    "scopes": [
+     "files:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "files:read"
+    ]
+   }
+  },
+  "file_shared": {
+   "bot": {
+    "scopes": [
+     "files:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "files:read"
+    ]
+   }
+  },
+  "file_unshared": {
+   "bot": {
+    "scopes": [
+     "files:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "files:read"
+    ]
+   }
+  },
+  "function_executed": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "grid_migration_finished": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "grid_migration_started": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "group_archive": {
+   "bot": {
+    "scopes": [
+     "groups:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "groups:read"
+    ]
+   }
+  },
+  "group_close": {
+   "bot": null,
+   "user": {
+    "scopes": [
+     "groups:read"
+    ]
+   }
+  },
+  "group_deleted": {
+   "bot": {
+    "scopes": [
+     "groups:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "groups:read"
+    ]
+   }
+  },
+  "group_history_changed": {
+   "bot": {
+    "scopes": [
+     "groups:history"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "groups:history"
+    ]
+   }
+  },
+  "group_left": {
+   "bot": {
+    "scopes": [
+     "groups:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "groups:read"
+    ]
+   }
+  },
+  "group_open": {
+   "bot": null,
+   "user": {
+    "scopes": [
+     "groups:read"
+    ]
+   }
+  },
+  "group_rename": {
+   "bot": {
+    "scopes": [
+     "groups:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "groups:read"
+    ]
+   }
+  },
+  "group_unarchive": {
+   "bot": {
+    "scopes": [
+     "groups:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "groups:read"
+    ]
+   }
+  },
+  "huddle_ended": {
+   "bot": {
+    "scopes": [
+     "huddles:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "huddles:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "huddle_participant_joined": {
+   "bot": {
+    "scopes": [
+     "huddles:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "huddles:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "huddle_participant_left": {
+   "bot": {
+    "scopes": [
+     "huddles:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "huddles:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "huddle_started": {
+   "bot": {
+    "scopes": [
+     "huddles:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "huddles:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "im_close": {
+   "bot": null,
+   "user": {
+    "scopes": [
+     "im:read"
+    ]
+   }
+  },
+  "im_created": {
+   "bot": null,
+   "user": {
+    "scopes": [
+     "im:read"
+    ]
+   }
+  },
+  "im_history_changed": {
+   "bot": {
+    "scopes": [
+     "im:history"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "im:history"
+    ]
+   }
+  },
+  "im_open": {
+   "bot": null,
+   "user": {
+    "scopes": [
+     "im:read"
+    ]
+   }
+  },
+  "invite_requested": {
+   "bot": {
+    "scopes": [
+     "admin.invites:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "admin.invites:read"
+    ]
+   }
+  },
+  "link_shared": {
+   "bot": {
+    "scopes": [
+     "links:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "links:read"
+    ]
+   }
+  },
+  "list_record_created": {
+   "bot": {
+    "scopes": [
+     "files:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "files:read"
+    ]
+   }
+  },
+  "list_record_updated": {
+   "bot": {
+    "scopes": [
+     "files:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "files:read"
+    ]
+   }
+  },
+  "member_joined_channel": {
+   "bot": {
+    "scopes": [
+     "channels:read",
+     "groups:read",
+     "mpim:read"
+    ],
+    "any_of": true
+   },
+   "user": {
+    "scopes": [
+     "channels:read",
+     "groups:read",
+     "mpim:read"
+    ],
+    "any_of": true
+   }
+  },
+  "member_left_channel": {
+   "bot": {
+    "scopes": [
+     "channels:read",
+     "groups:read"
+    ],
+    "any_of": true
+   },
+   "user": {
+    "scopes": [
+     "channels:read",
+     "groups:read"
+    ],
+    "any_of": true
+   }
+  },
+  "message.app_home": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "message.channels": {
+   "bot": {
+    "scopes": [
+     "channels:history"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "channels:history"
+    ]
+   }
+  },
+  "message.groups": {
+   "bot": {
+    "scopes": [
+     "groups:history"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "groups:history"
+    ]
+   }
+  },
+  "message.im": {
+   "bot": {
+    "scopes": [
+     "im:history"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "im:history"
+    ]
+   }
+  },
+  "message.mpim": {
+   "bot": {
+    "scopes": [
+     "mpim:history"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "mpim:history"
+    ]
+   }
+  },
+  "message.session": {
+   "bot": {
+    "scopes": [
+     "channels:history",
+     "groups:history"
+    ],
+    "any_of": true
+   },
+   "user": {
+    "scopes": [
+     "channels:history",
+     "groups:history"
+    ],
+    "any_of": true
+   }
+  },
+  "message_metadata_deleted": {
+   "bot": {
+    "scopes": [
+     "metadata.message:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "missing_metadata_subscriptions"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "metadata.message:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "message_metadata_posted": {
+   "bot": {
+    "scopes": [
+     "metadata.message:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "missing_metadata_subscriptions"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "metadata.message:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "message_metadata_updated": {
+   "bot": {
+    "scopes": [
+     "metadata.message:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "missing_metadata_subscriptions"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "metadata.message:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "pin_added": {
+   "bot": {
+    "scopes": [
+     "pins:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "pins:read"
+    ]
+   }
+  },
+  "pin_removed": {
+   "bot": {
+    "scopes": [
+     "pins:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "pins:read"
+    ]
+   }
+  },
+  "profile_opened": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "reaction_added": {
+   "bot": {
+    "scopes": [
+     "reactions:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "reactions:read"
+    ]
+   }
+  },
+  "reaction_removed": {
+   "bot": {
+    "scopes": [
+     "reactions:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "reactions:read"
+    ]
+   }
+  },
+  "resources_added": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "resources_removed": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "scope_denied": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "scope_granted": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "shared_channel_invite_accepted": {
+   "bot": {
+    "scopes": [
+     "conversations.connect:manage"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "conversations.connect:manage"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "shared_channel_invite_approved": {
+   "bot": {
+    "scopes": [
+     "conversations.connect:manage"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "conversations.connect:manage"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "shared_channel_invite_declined": {
+   "bot": {
+    "scopes": [
+     "conversations.connect:manage"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "conversations.connect:manage"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "shared_channel_invite_received": {
+   "bot": {
+    "scopes": [
+     "conversations.connect:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "conversations.connect:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "shared_channel_invite_requested": {
+   "bot": {
+    "scopes": [
+     "conversations.connect:manage"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "conversations.connect:manage"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "star_added": {
+   "bot": {
+    "scopes": [
+     "stars:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "stars:read"
+    ]
+   }
+  },
+  "star_removed": {
+   "bot": {
+    "scopes": [
+     "stars:read"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "stars:read"
+    ]
+   }
+  },
+  "subteam_created": {
+   "bot": {
+    "scopes": [
+     "usergroups:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "usergroups:read"
+    ]
+   }
+  },
+  "subteam_members_changed": {
+   "bot": {
+    "scopes": [
+     "usergroups:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "usergroups:read"
+    ]
+   }
+  },
+  "subteam_self_added": {
+   "bot": null,
+   "user": {
+    "scopes": [
+     "usergroups:read"
+    ]
+   }
+  },
+  "subteam_self_removed": {
+   "bot": null,
+   "user": {
+    "scopes": [
+     "usergroups:read"
+    ]
+   }
+  },
+  "subteam_updated": {
+   "bot": {
+    "scopes": [
+     "usergroups:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "usergroups:read"
+    ]
+   }
+  },
+  "team_access_granted": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "team_access_revoked": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "team_domain_change": {
+   "bot": {
+    "scopes": [
+     "team:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "team:read"
+    ]
+   }
+  },
+  "team_join": {
+   "bot": {
+    "scopes": [
+     "users:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "users:read"
+    ]
+   }
+  },
+  "team_rename": {
+   "bot": {
+    "scopes": [
+     "team:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "team:read"
+    ]
+   }
+  },
+  "tokens_revoked": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "user_change": {
+   "bot": {
+    "scopes": [
+     "users:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "users:read"
+    ]
+   }
+  },
+  "user_connection": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "user_connection_status_requested": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "user_guest_status_changed": {
+   "bot": {
+    "scopes": [
+     "users:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "users:read"
+    ]
+   }
+  },
+  "user_huddle_changed": {
+   "bot": {
+    "scopes": [
+     "users:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "users:read"
+    ]
+   }
+  },
+  "user_profile_changed": {
+   "bot": {
+    "scopes": [
+     "users:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "users:read"
+    ]
+   }
+  },
+  "user_resource_denied": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "user_resource_granted": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "user_resource_removed": {
+   "bot": {
+    "scopes": []
+   },
+   "user": {
+    "scopes": []
+   }
+  },
+  "user_status_changed": {
+   "bot": {
+    "scopes": [
+     "users:read"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "users:read"
+    ]
+   }
+  },
+  "workflow_deleted": {
+   "bot": {
+    "scopes": [
+     "workflow.steps:execute"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "workflow.steps:execute"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "workflow_published": {
+   "bot": {
+    "scopes": [
+     "workflow.steps:execute"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "workflow.steps:execute"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "workflow_step_deleted": {
+   "bot": {
+    "scopes": [
+     "workflow.steps:execute"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "workflow.steps:execute"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "workflow_step_execute": {
+   "bot": {
+    "scopes": [
+     "workflow.steps:execute"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "workflow.steps:execute"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  },
+  "workflow_unpublished": {
+   "bot": {
+    "scopes": [
+     "workflow.steps:execute"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_bot_scopes"
+    ]
+   },
+   "user": {
+    "scopes": [
+     "workflow.steps:execute"
+    ],
+    "subscribable": false,
+    "validator": [
+     "illegal_user_scopes"
+    ]
+   }
+  }
+ },
+ "rejected_candidates": [
+  "accounts_changed",
+  "admin",
+  "agent_context_changed",
+  "agent_session_context_changed",
+  "agent_session_created",
+  "agent_session_ended",
+  "agent_session_resumed",
+  "agent_session_started",
+  "agent_session_updated",
+  "app_rate_limited",
+  "assistant_thread_context_updated",
+  "assistant_thread_ended",
+  "assistant_thread_stopped",
+  "assistant_thread_title_changed",
+  "bot_added",
+  "bot_changed",
+  "call_ended",
+  "canvas_changed",
+  "canvas_created",
+  "canvas_deleted",
+  "canvas_edited",
+  "canvas_shared",
+  "canvas_updated",
+  "channel_converted_to_private",
+  "channel_joined",
+  "channel_marked",
+  "channel_visibility_changed",
+  "commands",
+  "commands_changed",
+  "email",
+  "entity_action_requested",
+  "entity_comment_added",
+  "entity_comments_updated",
+  "entity_details_updated",
+  "entity_viewed",
+  "external_org_migration_finished",
+  "external_org_migration_started",
+  "false",
+  "file_comment_added",
+  "file_comment_created",
+  "file_comment_deleted",
+  "file_comment_edited",
+  "file_updated",
+  "goodbye",
+  "group_joined",
+  "group_marked",
+  "hello",
+  "huddle_canceled",
+  "huddle_canvas_created",
+  "huddle_changed",
+  "huddle_created",
+  "huddle_joined",
+  "huddle_knock",
+  "huddle_left",
+  "huddle_notes_ready",
+  "huddle_recording_ready",
+  "huddle_transcript_ready",
+  "huddle_updated",
+  "identify",
+  "identity.avatar",
+  "identity.basic",
+  "identity.email",
+  "identity.team",
+  "im_marked",
+  "list_column_created",
+  "list_column_deleted",
+  "list_column_updated",
+  "list_created",
+  "list_deleted",
+  "list_item_created",
+  "list_item_updated",
+  "list_record_archived",
+  "list_record_changed",
+  "list_record_comment_added",
+  "list_record_deleted",
+  "list_shared",
+  "list_updated",
+  "manual_presence_change",
+  "member_joined_team",
+  "message",
+  "message.agent",
+  "message.app_mention",
+  "message.assistant",
+  "openid",
+  "pref_change",
+  "presence_change",
+  "presence_query",
+  "presence_sub",
+  "profile",
+  "reaction_updated",
+  "reconnect_url",
+  "team_migration_started",
+  "team_plan_change",
+  "team_pref_change",
+  "team_profile_change",
+  "team_profile_delete",
+  "team_profile_reorder",
+  "true",
+  "url_verification",
+  "user_connection_status_changed",
+  "user_deactivated",
+  "user_guest_status_updated",
+  "user_reactivated",
+  "user_role_changed",
+  "user_typing",
+  "usergroup_changed",
+  "work_object_viewed"
+ ],
+ "not_in_public_docs": [
+  "huddle_ended",
+  "huddle_participant_joined",
+  "huddle_participant_left",
+  "huddle_started",
+  "list_record_created",
+  "list_record_updated",
+  "profile_opened",
+  "resources_added",
+  "resources_removed",
+  "scope_denied",
+  "scope_granted",
+  "user_resource_denied",
+  "user_resource_granted",
+  "user_resource_removed",
+  "workflow_deleted",
+  "workflow_published",
+  "workflow_step_deleted",
+  "workflow_step_execute",
+  "workflow_unpublished"
+ ],
+ "public_but_not_subscribable": [
+  "accounts_changed",
+  "app_rate_limited",
+  "bot_added",
+  "bot_changed",
+  "channel_joined",
+  "channel_marked",
+  "commands_changed",
+  "external_org_migration_finished",
+  "external_org_migration_started",
+  "goodbye",
+  "group_joined",
+  "group_marked",
+  "hello",
+  "im_marked",
+  "manual_presence_change",
+  "message",
+  "pref_change",
+  "presence_change",
+  "presence_query",
+  "presence_sub",
+  "reconnect_url",
+  "team_migration_started",
+  "team_plan_change",
+  "team_pref_change",
+  "team_profile_change",
+  "team_profile_delete",
+  "team_profile_reorder",
+  "url_verification",
+  "user_typing"
+ ]
+}

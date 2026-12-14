@@ -16,10 +16,10 @@
     },
     "slash_commands": [
       {
-        "command": "/radar",
+        "command": "/app-radar",
         "description": "Look up everything app-radar knows about a Slack app",
         "usage_hint": "[app ID | bot ID | @bot | marketplace link | name]",
-        "should_escape": false
+        "should_escape": true
       }
     ]
   },
@@ -31,12 +31,15 @@
         "search:read"
       ],
       "bot": [
+        "users:read",
         "app_mentions:read",
         "channels:history",
         "chat:write",
         "commands",
         "im:history",
-        "users:read"
+        "users.profile:read",
+        "channels:read",
+        "im:read"
       ]
     },
     "pkce_enabled": false

@@ -29,6 +29,8 @@ class RichTextBuilder {
 
     fun bulletList(vararg items: RichTextElementsBuilder.() -> Unit) = list("bullet", items.toList())
 
+    fun bulletList(items: List<RichTextElementsBuilder.() -> Unit>) = list("bullet", items)
+
     fun orderedList(vararg items: RichTextElementsBuilder.() -> Unit) = list("ordered", items.toList())
 
     private fun list(style: String, items: List<RichTextElementsBuilder.() -> Unit>) {

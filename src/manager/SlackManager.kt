@@ -15,10 +15,11 @@ import org.slf4j.LoggerFactory
  *
  * | Where                                   | Answer                                   |
  * |-----------------------------------------|------------------------------------------|
- * | `/radar <app>` anywhere                 | ephemeral, with a "Share in channel" button |
+ * | `/app-radar <app>` anywhere             | ephemeral, with a "Share in channel" button |
  * | DM to the bot                           | in the DM itself (not in a thread)        |
  * | top-level message in SLACK_MAIN_CHANNEL | in the message's thread                   |
  * | `@app-radar <app>` anywhere else        | in the thread (the existing one, if any)  |
+ * | the search field in the Home tab        | in the Home tab (see [HomeManager])       |
  *
  * Mentions arrive twice (as `message` and as `app_mention`), so `message` ignores them outside of DMs.
  */
@@ -29,12 +30,10 @@ object SlackManager {
     fun register() {
         App.router.event("message") { handleMessage(it.event) }
         App.router.event("app_mention") { handleMention(it.event) }
+        App.router.event("app_home_opened") { HomeManager.onOpened(it.event) }
         App.router.command(App.config.SLACK_COMMAND) { handleCommand(it.payload) }
         App.router.interaction("block_actions") { handleBlockActions(it.payload) }
     }
-
-    // ---------------------------------------------------------------------------------------------------------------
-    // Entry points
 
     private suspend fun handleMessage(event: JsonObject) {
         logger.debug("Handling message: {}", event)
@@ -72,7 +71,6 @@ object SlackManager {
         answer(query, RequestContext(event.string("user")), ReplyTarget.Conversation(channel, threadTs))
     }
 
-    /** Acked empty right away; the answer comes through the response_url so Slack's 3 seconds never matter. */
     private fun handleCommand(payload: JsonObject): JsonObject? {
         val responseUrl = payload.string("response_url") ?: return null
         val context = RequestContext(payload.string("user_id"), ephemeral = true)
@@ -84,29 +82,42 @@ object SlackManager {
 
     private fun handleBlockActions(payload: JsonObject): JsonObject? {
         val action = payload["actions"]?.jsonArray?.firstOrNull()?.jsonObject ?: return null
-        val appId = action.string("value") ?: return null
         val user = payload["user"]?.jsonObject?.string("id")
+        val view = payload["view"]?.jsonObject
+        if (view?.string("type") == "home") {
+            HomeManager.onAction(user ?: return null, action, view)
+            return null
+        }
+        val appId = action.string("value") ?: return null
         val container = payload["container"]?.jsonObject
         val ephemeral = container?.get("is_ephemeral")?.jsonPrimitive?.booleanOrNull == true
         val responseUrl = payload.string("response_url")
+        val actionId = action.string("action_id").orEmpty()
 
-        when (action.string("action_id")) {
-            RadarMessages.ACTION_REFRESH -> {
-                val target = if (ephemeral) {
-                    // ephemeral messages can only be changed through their response_url
-                    ReplyTarget.ResponseUrl(responseUrl ?: return null, ephemeral = true, replaceFirst = true)
-                } else {
-                    ReplyTarget.Conversation(
-                        container?.string("channel_id") ?: return null,
-                        ts = container.string("message_ts") ?: return null,
-                    )
-                }
+        // the message the button is in is replaced by the answer
+        fun replaceTarget(): ReplyTarget? = if (ephemeral) {
+            // ephemeral messages can only be changed through their response_url
+            responseUrl?.let { ReplyTarget.ResponseUrl(it, ephemeral = true, replaceFirst = true) }
+        } else {
+            val channel = container?.string("channel_id")
+            val ts = container?.string("message_ts")
+            if (channel != null && ts != null) ReplyTarget.Conversation(channel, ts = ts) else null
+        }
+
+        when {
+            actionId == RadarMessages.ACTION_REFRESH -> {
+                val target = replaceTarget() ?: return null
                 App.scope.launch {
-                    answer(appId, RequestContext(user, ephemeral, verb = "Refreshed"), target, showLoading = false)
+                    answer(appId, RequestContext(user, ephemeral, verb = "Refreshed", refresh = true), target, showLoading = false)
                 }
             }
 
-            RadarMessages.ACTION_SHARE -> {
+            actionId.startsWith(RadarMessages.ACTION_PICK) -> {
+                val target = replaceTarget() ?: return null
+                App.scope.launch { answer(appId, RequestContext(user, ephemeral), target) }
+            }
+
+            actionId == RadarMessages.ACTION_SHARE -> {
                 responseUrl ?: return null
                 App.scope.launch { share(appId, user, responseUrl) }
             }
@@ -115,13 +126,6 @@ object SlackManager {
         return null
     }
 
-    // ---------------------------------------------------------------------------------------------------------------
-    // Answering
-
-    /**
-     * Looks up [rawQuery] and shows the answer in [target]: first a loading message, then the result
-     * (or help for an empty query, "not found", or an error).
-     */
     private suspend fun answer(
         rawQuery: String,
         context: RequestContext,
@@ -137,19 +141,23 @@ object SlackManager {
         target.show(lookup(query, context))
     }
 
-    private suspend fun lookup(query: String, context: RequestContext): SlackMessage =
+    suspend fun lookup(query: String, context: RequestContext): SlackMessage = lookupApp(query, context).first
+
+    /** The answer, and the app if exactly one was found. */
+    suspend fun lookupApp(query: String, context: RequestContext): Pair<SlackMessage, AppInfo?> =
         try {
-            onInfoRequest(query)
-                ?.let { RadarMessages.result(it, context) }
-                ?: RadarMessages.notFound(query, context)
+            when (val result = AppInfoManager.get(AppRequest.parse(query), context.refresh)) {
+                is AppInfoManager.Lookup.Found -> RadarMessages.result(result.info, context) to result.info
+                is AppInfoManager.Lookup.Candidates -> RadarMessages.candidates(query, result.apps, context) to null
+                AppInfoManager.Lookup.NotFound -> RadarMessages.notFound(query, context) to null
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             logger.error("Lookup of '{}' failed", query, e)
-            RadarMessages.error(query, context)
+            RadarMessages.error(query, context) to null
         }
 
-    /** Posts the result for everyone in the conversation and removes the private copy. */
     private suspend fun share(appId: String, user: String?, responseUrl: String) {
         val message = lookup(appId, RequestContext(user, ephemeral = false, verb = "Shared"))
         SlackApi.respond(responseUrl, message, ephemeral = false)
@@ -160,11 +168,6 @@ object SlackManager {
         }
     }
 
-    // null if no app was found
-    suspend fun onInfoRequest(requestedInfo: String): AppInfo? =
-        AppInfoManager.get(AppRequest.parse(requestedInfo))
-
-    /** Plain messages written by a person: no edits, joins, bot posts (our own answers!) or hidden events. */
     private suspend fun isFromUser(event: JsonObject): Boolean {
         if (event["subtype"] != null) return false
         if (event["bot_id"] != null) return false

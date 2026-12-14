@@ -57,7 +57,7 @@ object AnalyticsManager {
 
     // every day is requested on its own, days which are already finished are skipped
     suspend fun load() {
-        val (startDate, endDate) = getDataRange()
+        val [startDate, endDate] = getDataRange()
         val finished = DatabaseManager.transaction {
             AppAnalyticsProgressTable
                 .selectAll()
